@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Executive Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Sarabun', sans-serif; background-color: #f3f4f6; }
+        .navy-bg { background-color: #1e3a8a; }
+        .navy-text { color: #1e3a8a; }
+        .teal-text { color: #0d9488; }
+        .teal-bg { background-color: #0d9488; }
+        .amber-bg { background-color: #fef3c7; border-left: 4px solid #f59e0b; }
+        .amber-text { color: #d97706; }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <div class="bg-red-600 text-white text-center py-2 px-4 text-sm font-bold shadow-md relative z-50">
+        <i class="fas fa-exclamation-triangle mr-2"></i> Dashboard นี้จัดทำขึ้นเพื่อการฝึกอบรมและการอภิปรายเชิงบริหารเท่านั้น ไม่ใช่ข้อมูลเฝ้าระวังโรคจริง และไม่ใช้สำหรับการวินิจฉัยหรือรักษาผู้ป่วย
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center mb-6 border-b pb-4 border-gray-300">
+            <div>
+                <h1 class="text-2xl font-bold navy-text"><i class="fas fa-shield-virus mr-2"></i> Epidemic Response Dashboard</h1>
+                <p class="text-sm text-gray-500 mt-1">Healthcare Executive Summary: COVID-19, Hantavirus, Ebola</p>
+            </div>
+            <div class="mt-4 md:mt-0 bg-white px-4 py-2 rounded-lg shadow border border-gray-200 text-right">
+                <div class="text-xs text-gray-500 font-semibold uppercase tracking-wider">ข้อมูล ณ วันที่</div>
+                <div class="text-lg font-bold text-gray-800"><i class="far fa-calendar-alt text-blue-500 mr-1"></i> 21 พฤษภาคม 2569</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div class="bg-white rounded-xl shadow-sm border-t-4 border-blue-500 p-5">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h2 class="text-lg font-bold text-gray-800">COVID-19</h2>
+                        <span class="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-600 ring-1 ring-inset ring-blue-500/10">เฝ้าระวังต่อเนื่อง</span>
+                    </div>
+                    <i class="fas fa-virus text-blue-200 text-3xl"></i>
+                </div>
+                <div class="mt-4">
+                    <p class="text-2xl font-bold text-gray-400">N/A</p>
+                    <p class="text-xs text-red-500 font-semibold mt-1">* ไม่มีข้อมูลยืนยันจากแหล่งข้อมูลที่ให้ไว้</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                    <span class="text-sm font-medium text-gray-500">Risk Score (Training):</span>
+                    <span class="text-lg font-bold text-blue-600">2 / 5</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border-t-4 border-amber-500 p-5">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h2 class="text-lg font-bold text-gray-800">Hantavirus / Andes</h2>
+                        <span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-1 text-xs font-semibold amber-text ring-1 ring-inset ring-amber-500/10">ตรวจสอบความเสี่ยง</span>
+                    </div>
+                    <i class="fas fa-lungs-virus text-amber-200 text-3xl"></i>
+                </div>
+                <div class="mt-4">
+                    <p class="text-2xl font-bold text-gray-400">N/A</p>
+                    <p class="text-xs text-red-500 font-semibold mt-1">* ไม่มีข้อมูลยืนยันจากแหล่งข้อมูลที่ให้ไว้</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                    <span class="text-sm font-medium text-gray-500">Risk Score (Training):</span>
+                    <span class="text-lg font-bold amber-text">3 / 5</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border-t-4 border-red-500 p-5">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h2 class="text-lg font-bold text-gray-800">Ebola</h2>
+                        <span class="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-1 text-xs font-semibold text-red-600 ring-1 ring-inset ring-red-600/10">เตรียมพร้อมฉุกเฉินระดับสูง</span>
+                    </div>
+                    <i class="fas fa-biohazard text-red-200 text-3xl"></i>
+                </div>
+                <div class="mt-4">
+                    <p class="text-2xl font-bold text-gray-400">N/A</p>
+                    <p class="text-xs text-red-500 font-semibold mt-1">* ไม่มีข้อมูลยืนยันจากแหล่งข้อมูลที่ให้ไว้</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                    <span class="text-sm font-medium text-gray-500">Risk Score (Training):</span>
+                    <span class="text-lg font-bold text-red-600">5 / 5</span>
+                </div>
+            </div>
+            <div class="col-span-1 md:col-span-3 text-xs text-gray-500 text-right mt-[-1rem]">
+                * คะแนน 1-5 นี้ใช้เพื่อการฝึกวิเคราะห์และการอภิปรายเชิงบริหารเท่านั้น ไม่ใช่ค่าจริง
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <div class="lg:col-span-2 flex flex-col gap-6">
+                
+                <div class="bg-white rounded-xl shadow-sm p-5 border border-gray-200">
+                    <h3 class="text-lg font-bold navy-text mb-4"><i class="fas fa-chart-bar mr-2"></i> Disease Risk & Impact Comparison</h3>
+                    <div class="relative h-64 w-full">
+                        <canvas id="riskChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-gray-400 mt-3">* คะแนนนี้ใช้เพื่อการฝึกวิเคราะห์และการอภิปรายเชิงบริหารเท่านั้น ไม่ใช่ค่าจริง (1 = ต่ำสุด, 5 = สูงสุด)</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-5 border border-gray-200">
+                    <h3 class="text-lg font-bold navy-text mb-4"><i class="fas fa-tasks mr-2"></i> Hospital Readiness (Training Scores)</h3>
+                    <p class="text-xs text-gray-500 mb-4">* ประเมินตามเกณฑ์จำลอง (คะแนนนี้ใช้เพื่อการฝึกวิเคราะห์ฯ ไม่ใช่ค่าจริง)</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">ระบบคัดกรองและแยกโรค (Isolation Ward)</span>
+                                <span class="text-sm font-medium text-blue-600">3/5 (60%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-blue-600 h-2.5 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">ศักยภาพห้องปฏิบัติการ (Lab Testing)</span>
+                                <span class="text-sm font-medium text-amber-500">2/5 (40%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-amber-500 h-2.5 rounded-full" style="width: 40%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">เวชภัณฑ์และชุด PPE (Supply Chain)</span>
+                                <span class="text-sm font-medium text-red-600">2/5 (40%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-red-600 h-2.5 rounded-full" style="width: 40%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">ความพร้อมบุคลากร (Staff Training)</span>
+                                <span class="text-sm font-medium text-teal-600">4/5 (80%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="teal-bg h-2.5 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-6">
+                
+                <div class="bg-red-50 rounded-xl shadow-sm p-5 border border-red-200">
+                    <h3 class="text-lg font-bold text-red-700 mb-3"><i class="fas fa-flag text-red-600 mr-2"></i> Risk Signals / Red Flags</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-times-circle text-red-500 mt-1 mr-2"></i>
+                            <div>
+                                <p class="text-sm font-bold text-gray-800">ขาดข้อมูลยืนยันจำนวนผู้ป่วย</p>
+                                <p class="text-xs text-gray-600">ไม่มีข้อมูลยืนยันจากแหล่งข้อมูลที่ให้ไว้ จำเป็นต้องยกระดับการเฝ้าระวังเชิงรุก</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-exclamation-triangle text-red-500 mt-1 mr-2"></i>
+                            <div>
+                                <p class="text-sm font-bold text-gray-800">ความเสี่ยงทรัพยากรวิกฤต (Score: 5/5)</p>
+                                <p class="text-xs text-gray-600">หากเกิดเคส Ebola หรือ Hantavirus การใช้อุปกรณ์ PPE จะพุ่งสูงแบบฉับพลัน</p>
+                                <p class="text-[10px] text-gray-400 mt-1">* คะแนนฝึกวิเคราะห์</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-5 border border-gray-200">
+                    <h3 class="text-lg font-bold navy-text mb-3"><i class="fas fa-hospital mr-2"></i> Operations Impact</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                            <span class="text-sm font-medium">ICU Bed Capacity</span>
+                            <span class="text-xs bg-gray-200 text-gray-600 px-2 py-1 rounded">ไม่มีข้อมูลยืนยัน</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                            <span class="text-sm font-medium">Staff Availability</span>
+                            <span class="text-xs bg-gray-200 text-gray-600 px-2 py-1 rounded">ไม่มีข้อมูลยืนยัน</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                            <span class="text-sm font-medium">Impact Score (Training)</span>
+                            <span class="text-xs font-bold text-amber-600 px-2 py-1 bg-amber-100 rounded">ระดับ 4/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-5 border border-gray-200">
+                    <h3 class="text-lg font-bold navy-text mb-4"><i class="fas fa-tasks mr-2"></i> Executive Action Plan</h3>
+                    
+                    <div class="relative border-l border-gray-200 ml-3 space-y-6">
+                        <div class="mb-6 ml-4">
+                            <div class="absolute w-3 h-3 bg-red-500 rounded-full -left-1.5 border border-white"></div>
+                            <h4 class="text-sm font-bold text-red-600 uppercase">Immediate (24 ชม.)</h4>
+                            <ul class="mt-1 text-sm text-gray-600 list-disc ml-4 space-y-1">
+                                <li>เรียกประชุม Emergency Operation Center (EOC) ทันที</li>
+                                <li>สั่งการประเมินสต็อก PPE และเวชภัณฑ์วิกฤต</li>
+                            </ul>
+                        </div>
+                        <div class="mb-6 ml-4">
+                            <div class="absolute w-3 h-3 bg-amber-500 rounded-full -left-1.5 border border-white"></div>
+                            <h4 class="text-sm font-bold text-amber-600 uppercase">Short-term (7 วัน)</h4>
+                            <ul class="mt-1 text-sm text-gray-600 list-disc ml-4 space-y-1">
+                                <li>ซ้อมแผนรับมือผู้ป่วยติดเชื้อร้ายแรง (Ebola/Hantavirus)</li>
+                                <li>ตรวจสอบระบบห้อง Negative Pressure ทุกเตียง</li>
+                            </ul>
+                        </div>
+                        <div class="ml-4">
+                            <div class="absolute w-3 h-3 bg-blue-500 rounded-full -left-1.5 border border-white"></div>
+                            <h4 class="text-sm font-bold text-blue-600 uppercase">Mid-term (30 วัน)</h4>
+                            <ul class="mt-1 text-sm text-gray-600 list-disc ml-4 space-y-1">
+                                <li>จัดซื้อเวชภัณฑ์ฉุกเฉินเพิ่มเติม</li>
+                                <li>ทบทวนโครงสร้างกำลังคน (Staffing) ระยะยาว</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-gray-300 text-xs text-gray-500 text-center">
+            <p><strong>ข้อจำกัดข้อมูล (Data Limitations & Ethics Note):</strong> การแสดงผลบน Dashboard นี้อ้างอิงจากแหล่งข้อมูลที่แนบมา (สถิติห้องคลอด LR/PP) ซึ่งไม่มีข้อมูลยืนยันเกี่ยวกับการระบาดของโรค COVID-19, Hantavirus และ Ebola ในพื้นที่จริง ดังนั้นตัวเลข/คะแนนประเมินความเสี่ยงทั้งหมด (Training Scoring 1-5) จึงถูกกำหนดขึ้นเพื่อการฝึกวิเคราะห์เชิงบริหารสถานการณ์ฉุกเฉินเท่านั้น ห้ามนำไปอ้างอิง วินิจฉัย สั่งการทางการแพทย์ หรือเผยแพร่ต่อสาธารณะ</p>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const ctx = document.getElementById('riskChart').getContext('2d');
+            
+            // ข้อมูลจำลองสำหรับการฝึกอบรมเท่านั้น (Training Score 1-5)
+            const data = {
+                labels: ['Transmission Risk', 'Mortality Severity', 'Hospital Burden', 'Supply Chain Risk'],
+                datasets: [
+                    {
+                        label: 'COVID-19',
+                        data: [4, 2, 3, 2],
+                        backgroundColor: 'rgba(59, 130, 246, 0.6)',
+                        borderColor: 'rgb(59, 130, 246)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Hantavirus',
+                        data: [2, 4, 3, 3],
+                        backgroundColor: 'rgba(245, 158, 11, 0.6)',
+                        borderColor: 'rgb(245, 158, 11)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Ebola',
+                        data: [3, 5, 5, 5],
+                        backgroundColor: 'rgba(239, 68, 68, 0.6)',
+                        borderColor: 'rgb(239, 68, 68)',
+                        borderWidth: 1
+                    }
+                ]
+            };
+
+            const config = {
+                type: 'bar',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: "'Sarabun', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                footer: function() {
+                                    return '* คะแนนฝึกอบรม 1-5';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 5,
+                            ticks: {
+                                stepSize: 1
+                            },
+                            title: {
+                                display: true,
+                                text: 'Training Score (1-5)',
+                                font: {
+                                    family: "'Sarabun', sans-serif",
+                                    size: 12
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: {
+                                    family: "'Sarabun', sans-serif"
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            new Chart(ctx, config);
+        });
+    </script>
+</body>
+</html>
